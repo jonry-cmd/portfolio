@@ -1,0 +1,1163 @@
+<title>Jonry Abrea · Marketing Specialist · Social, Content, E-Commerce & Automation</title>
+
+<style>
+  :root {
+    --ground:      #F5F6F8;
+    --surface:     #FFFFFF;
+    --surface-2:   #EFF1F5;
+    --ink:         #16202F;
+    --ink-2:       #46536B;
+    --ink-3:       #7C879B;
+    --rule:        #DBE0E8;
+    --rule-strong: #C2CAD6;
+    --brand:       #26344B;
+    --accent:      #A96C1E;
+    --accent-soft: #F5E9D6;
+    --live:        #2E7D5B;
+    --live-soft:   #DFF0E7;
+
+    --display: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --body: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+
+    --measure: 63ch;
+    --pad: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:      #121A26;
+      --surface:     #1A2434;
+      --surface-2:   #202B3D;
+      --ink:         #E8ECF2;
+      --ink-2:       #A3AEC0;
+      --ink-3:       #74819A;
+      --rule:        #2A3648;
+      --rule-strong: #3A4860;
+      --brand:       #C9D4E5;
+      --accent:      #E0A455;
+      --accent-soft: #33281A;
+      --live:        #4FB68A;
+      --live-soft:   #163026;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #121A26;
+    --surface:     #1A2434;
+    --surface-2:   #202B3D;
+    --ink:         #E8ECF2;
+    --ink-2:       #A3AEC0;
+    --ink-3:       #74819A;
+    --rule:        #2A3648;
+    --rule-strong: #3A4860;
+    --brand:       #C9D4E5;
+    --accent:      #E0A455;
+    --accent-soft: #33281A;
+    --live:        #4FB68A;
+    --live-soft:   #163026;
+  }
+
+  :root[data-theme="light"] {
+    --ground:      #F5F6F8;
+    --surface:     #FFFFFF;
+    --surface-2:   #EFF1F5;
+    --ink:         #16202F;
+    --ink-2:       #46536B;
+    --ink-3:       #7C879B;
+    --rule:        #DBE0E8;
+    --rule-strong: #C2CAD6;
+    --brand:       #26344B;
+    --accent:      #A96C1E;
+    --accent-soft: #F5E9D6;
+    --live:        #2E7D5B;
+    --live-soft:   #DFF0E7;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- shell ---------- */
+
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+
+  @media (min-width: 1000px) {
+    .shell {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  /* ---------- rail ---------- */
+
+  .rail { display: none; }
+
+  @media (min-width: 1000px) {
+    .rail {
+      display: block;
+      position: sticky;
+      top: 0;
+      padding: 3.5rem 0;
+      max-height: 100vh;
+      overflow-y: auto;
+    }
+  }
+
+  .rail-label {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 1rem;
+  }
+
+  .rail-list {
+    list-style: none;
+    margin: 0 0 2.25rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .rail-list a {
+    display: grid;
+    grid-template-columns: 0.55rem 1fr;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding: 0.4rem 0;
+    text-decoration: none;
+    font-family: var(--display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    border-bottom: 1px solid transparent;
+    transition: color 0.15s ease;
+  }
+
+  .rail-list a:hover { color: var(--accent); }
+
+  .rail-list .dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--rule-strong);
+    align-self: center;
+  }
+
+  .rail-list .dot.on { background: var(--live); }
+  .rail-list .dot.test { background: var(--accent); }
+
+  /* ---------- hero ---------- */
+
+  .main { padding: 3.5rem 0 5rem; min-width: 0; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 1.5rem;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.5rem, 7vw, 4.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin: 0 0 1.5rem;
+    text-wrap: balance;
+  }
+
+  h1 .lede-sub {
+    display: block;
+    font-size: clamp(1rem, 2.2vw, 1.375rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: var(--accent);
+    margin-top: 1rem;
+  }
+
+  .lede {
+    max-width: var(--measure);
+    font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+    color: var(--ink-2);
+    margin: 0 0 2rem;
+  }
+
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- running strip ---------- */
+
+  .strip {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 1.25rem 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+
+  .strip-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .strip-item .k {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .strip-item .v {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- sections ---------- */
+
+  section { padding-top: 4.5rem; scroll-margin-top: 1.5rem; }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 0 0 0.5rem;
+    text-wrap: balance;
+  }
+
+  .section-head {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.75rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .section-head p {
+    max-width: var(--measure);
+    color: var(--ink-2);
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+  }
+
+  /* ---------- case files ---------- */
+
+  .case {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .case-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--rule-strong);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .pill.running {
+    background: var(--live-soft);
+    border-color: var(--live);
+    color: var(--live);
+  }
+
+  .pill.testing {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .pill .blip {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .pill.running .blip { animation: pulse 2.4s ease-in-out infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill.running .blip { animation: none; }
+  }
+
+  .case h3 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 0 0 0.35rem;
+    text-wrap: balance;
+  }
+
+  .case .role {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin: 0 0 1.5rem;
+  }
+
+  .case p { max-width: var(--measure); margin: 0 0 1rem; }
+  .case p:last-child { margin-bottom: 0; }
+
+  .qlabel {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 1.75rem 0 0.5rem;
+  }
+
+  .case ul {
+    max-width: var(--measure);
+    margin: 0 0 1rem;
+    padding-left: 1.1rem;
+  }
+
+  .case li { margin-bottom: 0.5rem; }
+  .case li::marker { color: var(--accent); }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .stack span {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--ink-2);
+    background: var(--surface-2);
+    padding: 0.25rem 0.5rem;
+  }
+
+  .figures {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 1.75rem 0 0;
+  }
+
+  .fig {
+    background: var(--surface);
+    padding: 0.9rem 1rem;
+  }
+
+  .fig .n {
+    display: block;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fig .l {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 0.3rem;
+    line-height: 1.4;
+  }
+
+  /* ---------- earlier work ---------- */
+
+  .work-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+
+  .work {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 1.5rem;
+  }
+
+  .work h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: -0.015em;
+    margin: 0.5rem 0 0.5rem;
+  }
+
+  .work p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .work .tag {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* ---------- quote ---------- */
+
+  .quote {
+    background: var(--brand);
+    color: var(--ground);
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    margin-top: 1.5rem;
+  }
+
+  :root[data-theme="dark"] .quote,
+  .quote { color: var(--surface); }
+
+  @media (prefers-color-scheme: dark) {
+    .quote { background: var(--surface-2); color: var(--ink); }
+  }
+
+  :root[data-theme="dark"] .quote { background: var(--surface-2); color: var(--ink); }
+  :root[data-theme="light"] .quote { background: #26344B; color: #FFFFFF; }
+
+  .quote blockquote {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+    line-height: 1.55;
+    max-width: 58ch;
+  }
+
+  .quote cite {
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  /* ---------- about + contact ---------- */
+
+  .about p { max-width: var(--measure); margin: 0 0 1rem; }
+
+  .contact {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .contact div { background: var(--surface); padding: 1.25rem; }
+
+  .contact .k {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.4rem;
+  }
+
+  .contact a, .contact .v {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    letter-spacing: -0.005em;
+    word-break: break-word;
+  }
+
+  .contact a:hover { color: var(--accent); }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    justify-content: space-between;
+  }
+
+  .note {
+    max-width: var(--measure);
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+    margin: 1.5rem 0 0;
+  }
+
+  /* ---------- print ---------- */
+
+  @page { size: letter; margin: 0.55in; }
+
+  @media print {
+    :root {
+      --ground:      #FFFFFF;
+      --surface:     #FFFFFF;
+      --surface-2:   #F2F4F7;
+      --ink:         #16202F;
+      --ink-2:       #46536B;
+      --ink-3:       #79849A;
+      --rule:        #D5DBE4;
+      --rule-strong: #C2CAD6;
+      --brand:       #26344B;
+      --accent:      #A96C1E;
+      --accent-soft: #F5E9D6;
+      --live:        #2E7D5B;
+      --live-soft:   #E4F1EA;
+      --measure:     none;
+    }
+
+    html, body { background: #FFFFFF; }
+
+    body {
+      font-size: 9.9pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .rail { display: none; }
+
+    .shell {
+      display: block;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .main { padding: 0; }
+
+    .eyebrow { margin-bottom: 13pt; }
+
+    h1 { font-size: 25pt; line-height: 1.04; margin-bottom: 12pt; }
+    h1 .lede-sub { font-size: 12pt; margin-top: 9pt; }
+
+    .lede { font-size: 11pt; margin-bottom: 14pt; }
+
+    .strip { margin-top: 15pt; padding: 10pt 0; }
+
+    section { padding-top: 15pt; }
+
+    h2 { font-size: 15pt; }
+    .section-head { margin-bottom: 11pt; padding-bottom: 5pt; }
+    .section-head p { font-size: 10pt; }
+
+    .case {
+      padding: 11pt 13pt;
+      margin-bottom: 9pt;
+      border: 0.75pt solid var(--rule);
+    }
+
+    .case h3 { font-size: 13.5pt; }
+    .case .role { margin-bottom: 10pt; }
+
+    /* keep headings attached to the text they introduce */
+    .case-top, .case h3, .qlabel, h2 { break-after: avoid; }
+    .case .role { break-before: avoid; }
+
+    .figures, .strip, .work, .quote, .contact { break-inside: avoid; }
+
+    .quote { padding: 14pt 16pt; margin-top: 9pt; }
+    .quote blockquote { font-size: 11.5pt; margin-bottom: 9pt; }
+
+    .stack { margin-top: 9pt; padding-top: 8pt; }
+
+    .work-grid { gap: 9pt; }
+    .work { padding: 10pt; border: 0.75pt solid var(--rule); }
+
+    /* one row of four: auto-fit leaves a dead cell at print width */
+    .contact { grid-template-columns: repeat(4, 1fr); }
+    .contact div { padding: 9pt 10pt; }
+    .contact a, .contact .v { font-size: 9.5pt; }
+
+    footer { margin-top: 14pt; }
+
+    a { text-decoration: none; }
+  }
+</style>
+
+<div class="shell">
+
+  <aside class="rail">
+    <p class="rail-label">Systems</p>
+    <ul class="rail-list">
+      <li><a href="#leadgen"><span class="dot on"></span><span>Lead Generation</span></a></li>
+      <li><a href="#outreach"><span class="dot on"></span><span>Lead Outreach</span></a></li>
+      <li><a href="#newsletter"><span class="dot on"></span><span>Newsletter Pipeline</span></a></li>
+      <li><a href="#deliverability"><span class="dot on"></span><span>Email Deliverability</span></a></li>
+      <li><a href="#voice"><span class="dot test"></span><span>AI Voice Agent</span></a></li>
+    </ul>
+    <p class="rail-label">Channels</p>
+    <ul class="rail-list">
+      <li><a href="#channels"><span class="dot"></span><span>Social &amp; Content</span></a></li>
+      <li><a href="#channels"><span class="dot"></span><span>E-Commerce</span></a></li>
+      <li><a href="#channels"><span class="dot"></span><span>Email &amp; Campaigns</span></a></li>
+      <li><a href="#web"><span class="dot"></span><span>Web &amp; Brand</span></a></li>
+    </ul>
+    <p class="rail-label">Also</p>
+    <ul class="rail-list">
+      <li><a href="#about"><span class="dot"></span><span>About</span></a></li>
+      <li><a href="#contact"><span class="dot"></span><span>Contact</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+
+    <p class="eyebrow">Jonry Abrea · Cebu, Philippines · Working with Los Angeles</p>
+
+    <h1>
+      I run the marketing, then I build the machine that runs it.
+      <span class="lede-sub">Social &middot; Content &middot; E-Commerce &middot; Email &middot; and the systems underneath</span>
+    </h1>
+
+    <p class="lede">
+      Eight years in marketing. I started in social, moved into e-commerce and web, and spent the
+      last few years running a US white-glove logistics company's content, site and email programme.
+      Then the manual version stopped scaling, so I built <strong>four production systems</strong>
+      to do it instead: sourcing leads, sending personalised outreach from three reps' inboxes,
+      building a full month of segmented newsletters, and answering the phone. Three of them run
+      every day on AWS without anyone touching them. I still run the channels underneath.
+    </p>
+
+    <div class="strip">
+      <div class="strip-item">
+        <span class="k">Lead sourcing</span>
+        <span class="v">Runs daily</span>
+      </div>
+      <div class="strip-item">
+        <span class="k">Outreach engine</span>
+        <span class="v">Runs daily</span>
+      </div>
+      <div class="strip-item">
+        <span class="k">Newsletter build</span>
+        <span class="v">Ships monthly</span>
+      </div>
+      <div class="strip-item">
+        <span class="k">Voice agent</span>
+        <span class="v">In testing</span>
+      </div>
+    </div>
+
+    <!-- ============ LEAD GEN ============ -->
+    <section id="leadgen">
+      <div class="section-head">
+        <h2>Systems in production</h2>
+        <p>
+          Python, built with Claude Code. I have no coding background and I did not write the code.
+          I design them, I write the copy that goes out, and I'm the one who gets the Slack alert
+          around midnight here when something breaks.
+        </p>
+      </div>
+
+      <article class="case">
+        <div class="case-top">
+          <span class="pill running"><span class="blip"></span>Running daily</span>
+          <span class="pill">Production · AWS EC2</span>
+        </div>
+        <h3>Lead Generation Automation</h3>
+        <p class="role">Sole designer and builder · 2026</p>
+
+        <p>
+          The business development team was hunting for prospects by hand, city by city,
+          niche by niche, losing hours a week to research that produced a list half full
+          of businesses they'd already contacted.
+        </p>
+        <p>
+          I replaced that with a service that wakes up every morning, sources fresh prospect
+          businesses across <strong>20 target niches</strong> in a rotating set of US metros,
+          pulls their contact and social details, checks them against everything already in the
+          pipeline, and writes clean, deduplicated rows straight into the team's shared sheet.
+          The reps open the sheet and the work is already there.
+        </p>
+
+        <p class="qlabel">Details that make it hold up</p>
+        <ul>
+          <li>
+            <strong>Four-layer deduplication</strong> on business name plus location, phone,
+            email, and Instagram handle. A business someone contacted eight months ago never
+            resurfaces as a "new" lead.
+          </li>
+          <li>
+            <strong>Self-extending database.</strong> The sheet grows its own capacity as the
+            lead history accumulates, so the job doesn't fail the day it outgrows the grid.
+          </li>
+          <li>
+            <strong>Fails loudly, not silently.</strong> Any error posts to Slack. A broken
+            automation that nobody notices is worse than no automation.
+          </li>
+        </ul>
+
+        <div class="figures">
+          <div class="fig"><span class="n">20</span><span class="l">Target niches</span></div>
+          <div class="fig"><span class="n">15</span><span class="l">Leads / niche / city</span></div>
+          <div class="fig"><span class="n">3</span><span class="l">Metros per run</span></div>
+          <div class="fig"><span class="n">4</span><span class="l">Dedup layers</span></div>
+        </div>
+
+        <div class="stack">
+          <span>Python</span><span>Google Sheets API</span><span>Places data</span>
+          <span>AWS EC2</span><span>cron</span><span>Slack webhooks</span><span>Claude Code</span>
+        </div>
+      </article>
+
+      <!-- ============ OUTREACH ============ -->
+      <article class="case" id="outreach">
+        <div class="case-top">
+          <span class="pill running"><span class="blip"></span>Running daily</span>
+          <span class="pill">3 reps · 15 releases</span>
+        </div>
+        <h3>Lead Outreach Automation</h3>
+        <p class="role">Sole designer and builder · 2026</p>
+
+        <p>
+          The hard part of automated outreach isn't sending email. It's sending email that
+          doesn't <em>look</em> automated, from three different people's real inboxes, without
+          landing in spam or embarrassing anyone.
+        </p>
+        <p>
+          This system sends first-touch and follow-up emails from each rep's own Gmail account,
+          with the opening line segmented by the prospect's industry, then watches the replies.
+          When someone responds, the assigned rep gets a Slack alert within the hour and the
+          pipeline sheet updates itself. Every evening the team gets an itemised summary of
+          exactly what went out and what came back.
+        </p>
+
+        <p class="qlabel">The engineering that keeps it credible</p>
+        <ul>
+          <li>
+            <strong>Follow-ups actually thread.</strong> Most tools only set the sender's thread
+            ID, which threads the conversation for you and nobody else. I derive the original
+            message ID and attach proper reply headers, so the follow-up lands underneath the
+            first email in the <em>recipient's</em> inbox, the way a real person's reply would.
+          </li>
+          <li>
+            <strong>Race guards.</strong> If a prospect replies while a send job is mid-flight,
+            the system re-checks their status immediately before sending and stands down.
+            Nobody gets chased after they've already said no.
+          </li>
+          <li>
+            <strong>Honest open tracking.</strong> Opens are measured on our own subdomain and
+            filtered for Apple Mail Privacy Protection, so machine prefetches don't get counted
+            as human interest. I'd rather report a smaller number that's true.
+          </li>
+          <li>
+            <strong>One-click unsubscribe</strong> to the current standard, plus per-rep daily
+            send caps. Deliverability protection, not just compliance theatre.
+          </li>
+        </ul>
+
+        <div class="figures">
+          <div class="fig"><span class="n">3</span><span class="l">Rep inboxes</span></div>
+          <div class="fig"><span class="n">20</span><span class="l">Niche copy variants</span></div>
+          <div class="fig"><span class="n">15</span><span class="l">Releases shipped</span></div>
+          <div class="fig"><span class="n">10</span><span class="l">Send cap / rep / day</span></div>
+        </div>
+
+        <div class="stack">
+          <span>Python</span><span>Gmail API</span><span>OAuth 2.0</span><span>Google Sheets API</span>
+          <span>AWS EC2</span><span>systemd</span><span>Caddy</span><span>Cloudflare</span>
+          <span>Slack</span><span>Claude Code</span>
+        </div>
+      </article>
+
+      <!-- ============ NEWSLETTER ============ -->
+      <article class="case" id="newsletter">
+        <div class="case-top">
+          <span class="pill running"><span class="blip"></span>Ships monthly</span>
+          <span class="pill">Mailchimp</span>
+        </div>
+        <h3>Segmented Newsletter Pipeline</h3>
+        <p class="role">Strategy, copy, art direction and build · 2026</p>
+
+        <p>
+          Fourteen audience segments, two sends a month. That's 28 unique emails, each needing
+          its own angle, its own hero image and its own tracking. Built by hand in a campaign
+          editor, it's a week of work, and by the third segment the template has already drifted.
+        </p>
+        <p>
+          I wrote a generator that builds the entire month from a single content spec: every
+          segment's angle, hero art, UTM-tagged links and consistent template, produced in one
+          pass and ready to schedule. A full month now takes an afternoon, and segment fourteen
+          looks exactly as considered as segment one.
+        </p>
+        <p>
+          On top of the monthly programme I built a separate three-part holiday promotion:
+          teaser, launch, last call, with a tiered offer across all segments.
+        </p>
+
+        <div class="figures">
+          <div class="fig"><span class="n">14</span><span class="l">Audience segments</span></div>
+          <div class="fig"><span class="n">28</span><span class="l">Emails per month</span></div>
+          <div class="fig"><span class="n">2</span><span class="l">Months shipped</span></div>
+          <div class="fig"><span class="n">3</span><span class="l">Part promo series</span></div>
+        </div>
+
+        <div class="stack">
+          <span>Python</span><span>Mailchimp</span><span>HTML email</span><span>UTM tracking</span>
+          <span>Midjourney</span><span>Canva</span>
+        </div>
+      </article>
+
+      <!-- ============ DELIVERABILITY ============ -->
+      <article class="case" id="deliverability">
+        <div class="case-top">
+          <span class="pill running"><span class="blip"></span>Shipped · monitored</span>
+          <span class="pill">Infrastructure</span>
+        </div>
+        <h3>Email Deliverability &amp; Authentication</h3>
+        <p class="role">Diagnosis and remediation · 2026</p>
+
+        <p>
+          Cold outreach is worthless if it doesn't reach the inbox. This is the layer most
+          marketers never look at, and it was quietly undermining everything the company sent.
+        </p>
+
+        <p class="qlabel">What I found and fixed</p>
+        <ul>
+          <li>
+            <strong>Authentication.</strong> Published a dedicated DKIM key for the sending
+            domain, consolidated three conflicting SPF records (Workspace, Mailchimp and a
+            transactional provider) into one valid record, and stood up DMARC monitoring.
+          </li>
+          <li>
+            <strong>Payload.</strong> Stripped several megabytes of PDF attachments out of every
+            outbound email. The attachments were an anchor on deliverability; the body now offers
+            them on request, which doubles as a reason to reply.
+          </li>
+          <li>
+            <strong>Signals.</strong> Added preheader text, one-click unsubscribe headers, and
+            first-party open tracking on the company's own subdomain rather than a third party's.
+          </li>
+        </ul>
+
+        <p class="note">
+          Worth saying plainly: this work is unglamorous and invisible when it's right. It is
+          also the difference between an outreach programme that works and one that only appears to.
+        </p>
+
+        <div class="stack">
+          <span>SPF</span><span>DKIM</span><span>DMARC</span><span>Google Workspace</span>
+          <span>DNS</span><span>RFC 8058</span>
+        </div>
+      </article>
+
+      <!-- ============ VOICE ============ -->
+      <article class="case" id="voice">
+        <div class="case-top">
+          <span class="pill testing"><span class="blip"></span>Built · internal testing</span>
+          <span class="pill">ElevenLabs</span>
+        </div>
+        <h3>AI Voice Agent: inbound receptionist</h3>
+        <p class="role">Conversation design and knowledge base · 2026</p>
+
+        <p>
+          An inbound receptionist agent for a nationwide logistics company. I wrote the complete
+          knowledge base (services, policies, FAQ and roughly <strong>35 hub locations</strong>)
+          and the operating prompt that governs how the agent behaves on a call.
+        </p>
+
+        <p class="qlabel">How it's designed</p>
+        <ul>
+          <li>
+            <strong>Two-axis qualification.</strong> Before routing anyone, the agent establishes
+            what they're shipping and which service they need. Those two answers determine
+            everything downstream.
+          </li>
+          <li>
+            <strong>Six distinct call flows:</strong> pricing enquiries, existing-customer
+            service, inbound shipments, third-party callers, job seekers and vendors. A receptionist
+            that tries to sell freight to someone asking about a job opening is worse than no
+            receptionist.
+          </li>
+          <li>
+            <strong>Explicit honesty rules.</strong> The agent is constrained from inventing quotes,
+            timelines or commitments. When it doesn't know, it says so and hands off. An AI that
+            confidently makes up a delivery date creates a problem a human then has to apologise for.
+          </li>
+        </ul>
+
+        <p class="note">
+          Status, stated accurately: the agent is built, configured and answering in internal
+          testing. It is not connected to the public phone line. That step depends on telephony
+          provisioning outside my scope.
+        </p>
+
+        <div class="stack">
+          <span>ElevenLabs Conversational AI</span><span>Conversation design</span>
+          <span>Prompt engineering</span><span>Knowledge base authoring</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ CHANNELS ============ -->
+    <section id="channels">
+      <div class="section-head">
+        <h2>Channels I run</h2>
+        <p>
+          The systems above exist because I did all of this by hand first. Social is where I
+          started, and it is still running.
+        </p>
+      </div>
+
+      <div class="work-grid">
+        <div class="work">
+          <span class="tag">Social · Content · Brand voice</span>
+          <h3>Social programmes, ongoing</h3>
+          <p>
+            I run the social presence and content for a nationwide logistics company and for its
+            sister moving and storage business: calendar, creative, copy and the brand voice that
+            holds the two apart. One of them is a 37-year-old family firm that had almost nothing
+            online before it.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Social · Retail · Gaming</span>
+          <h3>Daily creative for a retail storefront</h3>
+          <p>
+            At a retail IT and gaming business I produced the daily social output: product
+            launches, seasonal sale pushes, tech news and gaming culture. It was written to move
+            browsers into a checkout rather than to collect engagement, and it fed storefronts I
+            was running at the same time.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Social · Promotions · Loyalty</span>
+          <h3>Bibo Family Entertainment</h3>
+          <p>
+            My first marketing role, and the one that taught me offers. Facebook and Instagram for
+            a family entertainment venue, plus the promotional offers, loyalty programmes and
+            seasonal event campaigns behind visitor and revenue targets. Social with a number
+            attached to it from the start.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">E-commerce · Marketplace ops</span>
+          <h3>Storefronts and marketplaces</h3>
+          <p>
+            Took that same retail business online during the 2020 lockdowns, standing up and
+            running WooCommerce, Lazada and Shopee in parallel: listings, promotional
+            merchandising, order processing, fulfilment coordination, and customer questions from
+            pre-purchase through to delivery follow-up. I was the single point between marketing
+            and operations, so campaign timing and stock reality stayed in step.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Email · Lifecycle · Segmentation</span>
+          <h3>The monthly email programme</h3>
+          <p>
+            Fourteen audience segments, twenty-eight unique campaigns a month in Mailchimp. I own
+            the angles, the copy, the hero art and the reporting, not just the send button. This is
+            the programme the newsletter generator above was built to serve, and I was running it
+            by hand long before that existed.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Campaign · Offer design</span>
+          <h3>Holiday promotional series</h3>
+          <p>
+            A three-part offer campaign across the full list: teaser, launch, last call, built on a
+            tiered offer that scaled with order size. Separate copy and creative for each part so
+            the sequence read as a story rather than three reminders of the same thing.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Creative · Image · Video</span>
+          <h3>Creative production</h3>
+          <p>
+            I make the assets as well as the plan: social creative and campaign art in Canva and
+            Midjourney, video and cutdowns in CapCut, email hero art, and the copy that goes with
+            all of it. Useful in a small team, where the gap between a good idea and a shipped one
+            is usually just who is going to build it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WEB & BRAND ============ -->
+    <section id="web">
+      <div class="section-head">
+        <h2>Web &amp; brand</h2>
+        <p>Sites, landing pages and positioning.</p>
+      </div>
+
+      <div class="work-grid">
+        <div class="work">
+          <span class="tag">WordPress · Copywriting</span>
+          <h3>Elite Anywhere: full site rebuild</h3>
+          <p>
+            The company website was accidentally deleted. I rebuilt it from the ground up:
+            structure, design and entirely fresh copy. The reset let me to give the brand a
+            sharper position than the site it replaced.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Landing pages · Conversion</span>
+          <h3>Vertical landing pages</h3>
+          <p>
+            Dedicated pages for hospitality and commercial estate management, testimonials, and
+            technology, each written for a specific buyer rather than a general audience, with
+            enquiry capture built in.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">WordPress · Small business</span>
+          <h3>Desert Moving Co. &amp; Storage</h3>
+          <p>
+            A family business with 37 years of credibility and almost no online presence. I built
+            the site and wrote the copy, giving the reputation they had earned offline somewhere to
+            actually live.
+          </p>
+        </div>
+      </div>
+
+      <div class="quote">
+        <blockquote>
+          "Jonry actively helps and collaborates with the team, making tasks and projects more
+          successful. His self-innovation is evident in proactively solving problems and addressing
+          challenges, positively impacting task efficiency. Jonry shows initiative by seeking
+          additional details, ensuring a better understanding of requirements."
+        </blockquote>
+        <cite>Francis Talandrata · Marketing Manager, Elite Anywhere</cite>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="about">
+      <div class="section-head">
+        <h2>How I work</h2>
+      </div>
+
+      <p>
+        I came to automation from the marketing side, not the engineering side. I started in social,
+        posting for a family entertainment venue, and worked through e-commerce, web and email before
+        any of this. That turns out to be the useful direction. I was the one doing the boring work
+        every week, so I already knew which parts were safe to delete and which ones quietly needed a
+        person looking at them.
+      </p>
+      <p>
+        I build with Claude Code, and I'd rather say plainly what that means than let anyone guess.
+        I have no programming background. I do not write code and I could not build any of this by
+        hand. The AI writes it. Every decision about what the thing does, what it says to a prospect,
+        and whether it's fit to ship is mine. And when one of them breaks on a Monday morning in Los
+        Angeles, which is Monday night here, I'm the one awake fixing it.
+      </p>
+      <p>
+        Fifteen hours between Cebu and the LA office, every day since 2023. That gap is most of the
+        reason I build things that run without me.
+      </p>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <div class="section-head">
+        <h2>Get in touch</h2>
+        <p>Open to full-time roles, and to freelance and consulting work on marketing automation, email infrastructure and AI implementation.</p>
+      </div>
+
+      <div class="contact">
+        <div>
+          <span class="k">Email</span>
+          <a href="mailto:jonryabrea@gmail.com">jonryabrea@gmail.com</a>
+        </div>
+        <div>
+          <span class="k">Phone</span>
+          <a href="tel:+639266361338">+63 926 636 1338</a>
+        </div>
+        <div>
+          <span class="k">Based in</span>
+          <span class="v">Minglanilla, Cebu, PH</span>
+        </div>
+        <div>
+          <span class="k">Working hours</span>
+          <span class="v">Remote · US-overlapping</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Jonry Abrea · Social, Content, E-Commerce &amp; Marketing Automation</span>
+      <span>Portfolio 2026</span>
+    </footer>
+
+  </main>
+</div>
