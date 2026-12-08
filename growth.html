@@ -1,0 +1,1128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jonry Abrea · Growth &amp; Marketing Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+
+<style>
+  /* Layout: sticky section rail on the left, one reading column on the right; the
+     four content sections follow the four duties in the role, in the order listed. */
+  :root {
+    --ground:      #F5F6F8;
+    --surface:     #FFFFFF;
+    --surface-2:   #EFF1F5;
+    --ink:         #16202F;
+    --ink-2:       #46536B;
+    --ink-3:       #6F7A8F;
+    --rule:        #DBE0E8;
+    --rule-strong: #C2CAD6;
+    --accent:      #A96C1E;
+    --accent-soft: #F5E9D6;
+    --live:        #2E7D5B;
+    --live-soft:   #DFF0E7;
+    --quote-bg:    #26344B;
+    --quote-fg:    #FFFFFF;
+
+    --display: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --body: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+
+    --measure: 63ch;
+    --pad: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #121A26;
+      --surface:     #1A2434;
+      --surface-2:   #202B3D;
+      --ink:         #E8ECF2;
+      --ink-2:       #A3AEC0;
+      --ink-3:       #8592AA;
+      --rule:        #2A3648;
+      --rule-strong: #3A4860;
+      --accent:      #E0A455;
+      --accent-soft: #33281A;
+      --live:        #4FB68A;
+      --live-soft:   #163026;
+      --quote-bg:    #202B3D;
+      --quote-fg:    #E8ECF2;
+      color-scheme: dark;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #121A26;
+    --surface:     #1A2434;
+    --surface-2:   #202B3D;
+    --ink:         #E8ECF2;
+    --ink-2:       #A3AEC0;
+    --ink-3:       #8592AA;
+    --rule:        #2A3648;
+    --rule-strong: #3A4860;
+    --accent:      #E0A455;
+    --accent-soft: #33281A;
+    --live:        #4FB68A;
+    --live-soft:   #163026;
+    --quote-bg:    #202B3D;
+    --quote-fg:    #E8ECF2;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* ---------- shell ---------- */
+
+  .shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1180px;
+    margin: 0 auto;
+    padding-left: max(var(--pad), env(safe-area-inset-left, 0px));
+    padding-right: max(var(--pad), env(safe-area-inset-right, 0px));
+  }
+
+  @media (min-width: 1000px) {
+    .shell {
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+
+  /* ---------- rail ---------- */
+
+  .rail { display: none; }
+
+  @media (min-width: 1000px) {
+    .rail {
+      display: block;
+      position: sticky;
+      top: env(safe-area-inset-top, 0px);
+      padding-block: 3.5rem;
+      max-height: 100vh;
+      overflow-y: auto;
+    }
+  }
+
+  .rail-label {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 1rem;
+  }
+
+  .rail-list {
+    list-style: none;
+    margin: 0 0 2.25rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .rail-list a {
+    display: grid;
+    grid-template-columns: 0.55rem 1fr;
+    gap: 0.6rem;
+    align-items: baseline;
+    padding-block: 0.4rem;
+    text-decoration: none;
+    font-family: var(--display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    transition: color 0.15s ease;
+  }
+
+  .rail-list a:hover { color: var(--accent); }
+
+  .rail-list .dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--rule-strong);
+    align-self: center;
+  }
+
+  .rail-list .dot.on { background: var(--live); }
+
+  /* ---------- hero ---------- */
+
+  .main { padding-block: 3.5rem 5rem; min-width: 0; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 0 0 1.5rem;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 7vw, 4.1rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin: 0 0 1.5rem;
+    text-wrap: balance;
+  }
+
+  h1 .lede-sub {
+    display: block;
+    font-size: clamp(1rem, 2.2vw, 1.375rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: var(--accent);
+    margin-top: 1rem;
+  }
+
+  .lede {
+    max-width: var(--measure);
+    font-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+    color: var(--ink-2);
+    margin: 0 0 2rem;
+  }
+
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- running strip ---------- */
+
+  .strip {
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding-block: 1.25rem;
+    margin: 2.5rem 0 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+
+  .strip-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .strip-item .k {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  .strip-item .v {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- sections ---------- */
+
+  section { padding-top: 4.5rem; scroll-margin-top: 1.5rem; }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 1.875rem);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 0 0 0.5rem;
+    text-wrap: balance;
+  }
+
+  .section-head {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.75rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .section-head .duty {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.6rem;
+  }
+
+  .section-head p:not(.duty) {
+    max-width: var(--measure);
+    color: var(--ink-2);
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+  }
+
+  /* ---------- case files ---------- */
+
+  .case {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    margin-bottom: 1.5rem;
+  }
+
+  .case-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--rule-strong);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+
+  .pill.running {
+    background: var(--live-soft);
+    border-color: var(--live);
+    color: var(--live);
+  }
+
+  .pill .blip {
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .pill.running .blip { animation: pulse 2.4s ease-in-out infinite; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.35; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill.running .blip { animation: none; }
+  }
+
+  .case h3 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    margin: 0 0 0.35rem;
+    text-wrap: balance;
+  }
+
+  .case .role {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    margin: 0 0 1.5rem;
+  }
+
+  .case p { max-width: var(--measure); margin: 0 0 1rem; }
+  .case p:last-child { margin-bottom: 0; }
+
+  .qlabel {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 1.75rem 0 0.5rem;
+  }
+
+  .case ul {
+    max-width: var(--measure);
+    margin: 0 0 1rem;
+    padding-left: 1.1rem;
+  }
+
+  .case li { margin-bottom: 0.5rem; }
+  .case li::marker { color: var(--accent); }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .stack span {
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    color: var(--ink-2);
+    background: var(--surface-2);
+    padding: 0.25rem 0.5rem;
+  }
+
+  .figures {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 1.75rem 0 0;
+  }
+
+  .fig {
+    background: var(--surface);
+    padding: 0.9rem 1rem;
+  }
+
+  .fig .n {
+    display: block;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fig .l {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 0.3rem;
+    line-height: 1.4;
+  }
+
+  /* ---------- card grid ---------- */
+
+  .work-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+
+  .work-grid.pairs { grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); }
+
+  .case + .work-grid { margin-top: 1.5rem; }
+
+  .work {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 1.5rem;
+    min-width: 0;
+  }
+
+  .work h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: -0.015em;
+    margin: 0.5rem 0;
+  }
+
+  .work p {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+
+  .work .tag {
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+
+  /* ---------- quote ---------- */
+
+  .quote {
+    background: var(--quote-bg);
+    color: var(--quote-fg);
+    padding: clamp(1.75rem, 4vw, 2.75rem);
+    margin-top: 2rem;
+  }
+
+  .quote blockquote {
+    margin: 0 0 1.25rem;
+    font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+    line-height: 1.55;
+    max-width: 58ch;
+  }
+
+  .quote cite {
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  /* ---------- about + contact ---------- */
+
+  .about p { max-width: var(--measure); margin: 0 0 1rem; }
+
+  .contact {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .contact div { background: var(--surface); padding: 1.25rem; min-width: 0; }
+
+  .contact .k {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 0.4rem;
+  }
+
+  .contact a, .contact .v {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    letter-spacing: -0.005em;
+    word-break: break-word;
+  }
+
+  .contact a:hover { color: var(--accent); }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    justify-content: space-between;
+  }
+
+  .note {
+    max-width: var(--measure);
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+    margin: 1.5rem 0 0;
+  }
+
+  /* ---------- print ---------- */
+
+  @page { size: letter; margin: 0.55in; }
+
+  @media print {
+    :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+      --ground:      #FFFFFF;
+      --surface:     #FFFFFF;
+      --surface-2:   #F2F4F7;
+      --ink:         #16202F;
+      --ink-2:       #46536B;
+      --ink-3:       #6F7A8F;
+      --rule:        #D5DBE4;
+      --rule-strong: #C2CAD6;
+      --accent:      #A96C1E;
+      --accent-soft: #F5E9D6;
+      --live:        #2E7D5B;
+      --live-soft:   #E4F1EA;
+      --quote-bg:    #26344B;
+      --quote-fg:    #FFFFFF;
+      --measure:     none;
+      color-scheme: light;
+    }
+
+    html, body { background: #FFFFFF; }
+
+    body {
+      font-size: 9.9pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .rail { display: none; }
+
+    .shell {
+      display: block;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .main { padding: 0; }
+
+    .eyebrow { margin-bottom: 13pt; }
+
+    h1 { font-size: 25pt; line-height: 1.04; margin-bottom: 12pt; }
+    h1 .lede-sub { font-size: 12pt; margin-top: 9pt; }
+
+    .lede { font-size: 11pt; margin-bottom: 14pt; }
+
+    .strip { margin-top: 15pt; padding-block: 10pt; }
+
+    section { padding-top: 15pt; }
+
+    h2 { font-size: 15pt; }
+    .section-head { margin-bottom: 11pt; padding-bottom: 5pt; }
+    .section-head p:not(.duty) { font-size: 10pt; }
+
+    .case {
+      padding: 11pt 13pt;
+      margin-bottom: 9pt;
+      border: 0.75pt solid var(--rule);
+    }
+
+    .case h3 { font-size: 13.5pt; }
+    .case .role { margin-bottom: 10pt; }
+
+    .case-top, .case h3, .qlabel, h2, .section-head { break-after: avoid; }
+    .case .role { break-before: avoid; }
+
+    .figures, .strip, .work, .quote, .contact, .case li { break-inside: avoid; }
+
+    .quote { padding: 14pt 16pt; margin-top: 9pt; }
+    .quote blockquote { font-size: 11.5pt; margin-bottom: 9pt; }
+
+    .stack { margin-top: 9pt; padding-top: 8pt; }
+
+    .work-grid, .work-grid.pairs { gap: 9pt; grid-template-columns: repeat(2, 1fr); }
+    .case + .work-grid { margin-top: 9pt; }
+    .work { padding: 10pt; border: 0.75pt solid var(--rule); }
+
+    .contact { grid-template-columns: repeat(3, 1fr); }
+    .contact div { padding: 9pt 10pt; }
+    .contact a, .contact .v { font-size: 9.5pt; }
+
+    footer { margin-top: 14pt; }
+
+    a { text-decoration: none; }
+  }
+</style>
+
+<div class="shell">
+
+  <aside class="rail">
+    <p class="rail-label">The work</p>
+    <ul class="rail-list">
+      <li><a href="#outreach"><span class="dot on"></span><span>Outreach &amp; Lead Gen</span></a></li>
+      <li><a href="#social"><span class="dot on"></span><span>Social Media &amp; Content</span></a></li>
+      <li><a href="#email"><span class="dot on"></span><span>Newsletters &amp; Email</span></a></li>
+      <li><a href="#testing"><span class="dot on"></span><span>Testing New Ideas</span></a></li>
+    </ul>
+    <p class="rail-label">Also</p>
+    <ul class="rail-list">
+      <li><a href="#about"><span class="dot"></span><span>How I Work</span></a></li>
+      <li><a href="#contact"><span class="dot"></span><span>Contact</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+
+    <p class="eyebrow">Jonry Abrea · Growth &amp; Marketing · Cebu, Philippines · Remote</p>
+
+    <h1>
+      I run the growth channels, then I build the machine that runs them.
+      <span class="lede-sub">Outreach &middot; Social &amp; Content &middot; Newsletters &middot; Testing</span>
+    </h1>
+
+    <p class="lede">
+      Eight years in marketing. I started in social media and worked through e-commerce, web and
+      email. Today I run growth for a US white-glove logistics company: finding prospects, reaching
+      them by <strong>email and Instagram DM</strong>, planning the week on four social platforms, and
+      sending a segmented newsletter to <strong>more than 7,000 subscribers</strong> every month. The
+      repetitive parts now run on systems I designed, which leaves my time for the copy, the creative
+      and deciding what to test next.
+    </p>
+
+    <div class="strip">
+      <div class="strip-item">
+        <span class="k">Lead sourcing</span>
+        <span class="v">Every weekday</span>
+      </div>
+      <div class="strip-item">
+        <span class="k">Instagram DMs</span>
+        <span class="v">Daily, per rep</span>
+      </div>
+      <div class="strip-item">
+        <span class="k">Social</span>
+        <span class="v">4 platforms, weekly</span>
+      </div>
+      <div class="strip-item">
+        <span class="k">Newsletter</span>
+        <span class="v">Monthly since June</span>
+      </div>
+    </div>
+
+    <!-- ============ OUTREACH ============ -->
+    <section id="outreach">
+      <div class="section-head">
+        <p class="duty">Cold DMs, outreach and lead generation</p>
+        <h2>Outreach &amp; lead generation</h2>
+        <p>
+          Cold outreach is most of what I do, on two channels. The automation is built with
+          Claude Code. I have no coding background and I don't write the code: I decide what each
+          system does, write every word it sends, test it, and keep it running.
+        </p>
+      </div>
+
+      <!-- Instagram DM programme -->
+      <article class="case">
+        <div class="case-top">
+          <span class="pill running"><span class="blip"></span>In use daily</span>
+          <span class="pill">Since Oct 2026</span>
+        </div>
+        <h3>Instagram Cold DM Programme</h3>
+        <p class="role">Playbook, SOP and AI assistants · 2026</p>
+
+        <p>
+          The sales team had a long list of leads who never answered email, and every one of them
+          already had an Instagram handle in the pipeline. I wrote the programme that works those
+          leads by DM: a 14-slide playbook to teach it, and a 13-section SOP the reps keep open while
+          they work.
+        </p>
+
+        <p class="qlabel">How it works</p>
+        <ul>
+          <li>
+            <strong>Warm up first.</strong> Before any DM, the rep leaves a genuine comment on one of
+            the lead's posts. A message from someone who just engaged with your work reads like a
+            person. A message from a stranger reads like spam.
+          </li>
+          <li>
+            <strong>Two touches, then stop.</strong> A first DM, then one follow-up on day five that
+            offers something useful and closes politely. The sales team asked for one follow-up
+            instead of three, so that single message was rewritten to do both jobs.
+          </li>
+          <li>
+            <strong>AI assistants with the rules built in.</strong> One drafts the comment from a
+            screenshot of the post. It has to mention something visible in that post and end with a
+            question, and when there isn't enough to go on it answers "not enough in this post" instead
+            of inventing detail. The other drafts the first DM and won't start without the comment, so
+            nobody can skip the warm-up.
+          </li>
+          <li>
+            <strong>Paced to protect the account.</strong> Reps start at three DMs a day for two weeks,
+            then six. Leads who never replied to email are queued for Instagram automatically at the
+            same rate, so the queue never builds a backlog.
+          </li>
+        </ul>
+
+        <div class="figures">
+          <div class="fig"><span class="n">14</span><span class="l">Playbook slides</span></div>
+          <div class="fig"><span class="n">13</span><span class="l">SOP sections</span></div>
+          <div class="fig"><span class="n">6</span><span class="l">DMs / rep / day</span></div>
+          <div class="fig"><span class="n">2</span><span class="l">Touches, then stop</span></div>
+        </div>
+
+        <div class="stack">
+          <span>Instagram</span><span>Google Sheets tracker</span><span>AI assistants</span>
+          <span>SOP writing</span><span>Claude Code</span>
+        </div>
+      </article>
+
+      <!-- Lead generation -->
+      <article class="case">
+        <div class="case-top">
+          <span class="pill running"><span class="blip"></span>Running daily</span>
+          <span class="pill">Every weekday</span>
+        </div>
+        <h3>Lead Generation Automation</h3>
+        <p class="role">Sole designer and builder · 2026</p>
+
+        <p>
+          The sales team used to find prospects by hand, city by city, and half of what they found had
+          already been contacted. Now a system does it every weekday morning. It searches 56 terms
+          across rotating US metros, keeps only businesses with a website, real reviews and an
+          Instagram handle, checks each one against the entire contact history, and writes clean rows
+          into the team's pipeline before anyone starts work.
+        </p>
+
+        <p class="qlabel">Details that make it hold up</p>
+        <ul>
+          <li>
+            <strong>Five duplicate checks:</strong> business name and location, phone, email,
+            Instagram handle and website domain. A business someone emailed eight months ago never
+            comes back as a new lead.
+          </li>
+          <li>
+            <strong>Targeted to the buyer.</strong> In August the search list grew from 20 terms to 56,
+            mapped to the sales team's own 13 customer categories.
+          </li>
+          <li>
+            <strong>Fails loudly.</strong> Any error posts to Slack. An automation that breaks quietly
+            is worse than none at all.
+          </li>
+        </ul>
+
+        <div class="figures">
+          <div class="fig"><span class="n">56</span><span class="l">Search terms</span></div>
+          <div class="fig"><span class="n">13</span><span class="l">Customer categories</span></div>
+          <div class="fig"><span class="n">3</span><span class="l">Metros per run</span></div>
+          <div class="fig"><span class="n">5</span><span class="l">Duplicate checks</span></div>
+        </div>
+
+        <div class="stack">
+          <span>Google Sheets</span><span>Places data</span><span>Slack alerts</span>
+          <span>Scheduled daily runs</span><span>Claude Code</span>
+        </div>
+      </article>
+
+      <!-- Email outreach -->
+      <article class="case">
+        <div class="case-top">
+          <span class="pill running"><span class="blip"></span>Running daily</span>
+          <span class="pill">3 rep inboxes</span>
+        </div>
+        <h3>Email Outreach &amp; Re-engagement</h3>
+        <p class="role">Sole designer and builder · 2026</p>
+
+        <p>
+          Personalised first-touch and follow-up emails go out from each sales rep's own Gmail account,
+          with the opening line written for the prospect's industry. When someone replies, the rep gets
+          a Slack alert and the pipeline updates itself. A third system brings back contacts from a
+          16,000-row list gathered before any of this existed, with an opening line of its own, so old
+          leads get a second look. From August to mid-November that added up to
+          <strong>more than 4,600 prospects</strong> emailed.
+        </p>
+
+        <p class="qlabel">What keeps it credible</p>
+        <ul>
+          <li>
+            <strong>Follow-ups thread properly</strong> under the first email in the recipient's own
+            inbox, the way a real person's reply would.
+          </li>
+          <li>
+            <strong>Nobody gets chased after saying no.</strong> Early on, a prospect replied "no
+            thanks" while a send was running, got a follow-up anyway, and replied again, pointedly. The
+            system now re-checks every lead immediately before it sends.
+          </li>
+          <li>
+            <strong>Built from the sales team's feedback.</strong> Each release came from something a
+            rep asked for, delivered to the same people who use it every day.
+          </li>
+        </ul>
+
+        <div class="figures">
+          <div class="fig"><span class="n">4,600+</span><span class="l">Prospects emailed, Aug to Nov</span></div>
+          <div class="fig"><span class="n">3</span><span class="l">Rep inboxes</span></div>
+          <div class="fig"><span class="n">16,000</span><span class="l">Legacy contacts</span></div>
+          <div class="fig"><span class="n">10 + 10</span><span class="l">Daily cap / rep, new + returning</span></div>
+        </div>
+
+        <div class="stack">
+          <span>Gmail</span><span>Google Sheets</span><span>Slack</span>
+          <span>Industry-specific copy</span><span>Claude Code</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ SOCIAL ============ -->
+    <section id="social">
+      <div class="section-head">
+        <p class="duty">Social media management, content creation, photo and video editing</p>
+        <h2>Social media &amp; content</h2>
+        <p>
+          Social is where I started, and I've never stopped doing it. Everything here is organic, with
+          no ad budget behind it.
+        </p>
+      </div>
+
+      <div class="work-grid">
+        <div class="work">
+          <span class="tag">Social · Weekly planning</span>
+          <h3>Four platforms, one weekly story</h3>
+          <p>
+            For a US logistics brand I plan and write the week on Instagram, Facebook, LinkedIn and
+            Pinterest: five posts that tell one connected story, captions written to a tight character
+            count, story slides, and an image prompt for every frame. A list of ideas already used
+            carries from week to week so nothing repeats, and a one-slide report closes each month.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Content series · Cross-platform</span>
+          <h3>11 case studies, every channel</h3>
+          <p>
+            Turned 11 published client case studies into a post series, written separately for
+            LinkedIn, Facebook, Instagram and Pinterest, with hashtags and photo order to suit each.
+            Every number and quote was checked against the article. The series then went out on the
+            company's 10 Google Business Profile listings.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Creative · Photo · Video</span>
+          <h3>Creative production</h3>
+          <p>
+            I make the assets as well as the plan: social graphics and campaign art in Canva and
+            Midjourney, short video and cutdowns in CapCut, email hero images, and the copy that goes
+            with all of it. In a small team, the gap between a good idea and a shipped one is usually
+            just who is going to build it.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Process · Team tooling</span>
+          <h3>A content tracker for the team</h3>
+          <p>
+            Wrote the specification for a social content tracker inside the company's own platform:
+            weekly plans, internal approval, and captions and image prompts generated in the brand's
+            voice. The developers built it from that spec, and it is live. I also set up the first real
+            social programme for its sister business, a 37-year-old family moving firm.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Social · Retail · E-commerce</span>
+          <h3>Daily content that sold</h3>
+          <p>
+            During the 2020 lockdowns I took a retail IT and gaming business online on WooCommerce,
+            Lazada and Shopee, and produced its daily social content: product launches, seasonal sales,
+            tech news and gaming culture, written to move followers into the checkout. I answered the
+            customer messages too, from the first question to delivery.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Social · Promotions · Families</span>
+          <h3>Bibo Family Entertainment</h3>
+          <p>
+            My first marketing role. Facebook and Instagram for a family entertainment venue, plus the
+            promotional offers, loyalty programme and seasonal events behind its visitor and revenue
+            targets. Social with a number attached to it from the start.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EMAIL ============ -->
+    <section id="email">
+      <div class="section-head">
+        <p class="duty">Newsletters and email marketing</p>
+        <h2>Newsletters &amp; email</h2>
+        <p>A newsletter every month, promotions on the holidays, and the unglamorous work that gets them into the inbox.</p>
+      </div>
+
+      <article class="case">
+        <div class="case-top">
+          <span class="pill running"><span class="blip"></span>Ships monthly</span>
+          <span class="pill">Mailchimp</span>
+        </div>
+        <h3>Segmented Monthly Newsletter</h3>
+        <p class="role">Strategy, copy, art direction and build · 2026</p>
+
+        <p>
+          Up to fourteen industry segments, two sends a month, more than 7,000 subscribers per send.
+          Every segment gets its own angle, its own hero image and its own tracking links. Built by hand
+          in a campaign editor, that was a week of work, and by the third segment the template had
+          already drifted.
+        </p>
+        <p>
+          I designed a generator that builds the whole month from one content spec. A month now takes
+          an afternoon, and the last segment looks as considered as the first. November's issue turned
+          the 11 case studies into stories matched to each segment's industry.
+        </p>
+
+        <div class="figures">
+          <div class="fig"><span class="n">7,000+</span><span class="l">Subscribers per send</span></div>
+          <div class="fig"><span class="n">14</span><span class="l">Audience segments</span></div>
+          <div class="fig"><span class="n">2</span><span class="l">Sends a month</span></div>
+          <div class="fig"><span class="n">6</span><span class="l">Months in a row</span></div>
+        </div>
+      </article>
+
+      <div class="work-grid pairs">
+        <div class="work">
+          <span class="tag">Promotions · Offer design</span>
+          <h3>Holiday promotions</h3>
+          <p>
+            Independence Day, Labor Day and Black Friday, each a three-part series of teaser, launch
+            and last call, around 8,300 recipients per email, built on a tiered offer. For Black Friday
+            the teaser asked people to sign up before the offer opened, so the launch email went to a
+            list that had already said yes.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Infrastructure · Deliverability</span>
+          <h3>Getting into the inbox</h3>
+          <p>
+            Fixed the company's email authentication: a dedicated DKIM key, three conflicting SPF
+            records merged into one valid record, and DMARC monitoring. Took multi-megabyte attachments
+            out of every outbound email and added one-click unsubscribe. Nobody sees this work when
+            it's right. Every send depends on it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTING ============ -->
+    <section id="testing">
+      <div class="section-head">
+        <p class="duty">Testing new marketing strategies</p>
+        <h2>Testing new ideas</h2>
+        <p>
+          Growth means trying things and being honest about what happened. Four things I tested this
+          year, including the ones that didn't work.
+        </p>
+      </div>
+
+      <div class="work-grid pairs">
+        <div class="work">
+          <span class="tag">A/B test · Outreach copy</span>
+          <h3>Rewritten copy against the original</h3>
+          <p>
+            Ran a proper A/B test on the re-engagement emails, keeping the original copy as the control
+            so the comparison meant something. The rewrite made no difference. That was worth knowing
+            before rewriting everything else.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Measurement · Bots</span>
+          <h3>A decoy link for bots</h3>
+          <p>
+            In the Labor Day promo, nearly every clicker had clicked every link, including the tiny one
+            in the footer. People don't do that. I added a link no person can see to the next newsletter,
+            and most clickers hit it, which meant they were security scanners. Click rate came out of the
+            reports, and we count people now.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">Measurement · Unsubscribes</span>
+          <h3>Unsubscribes that weren't people</h3>
+          <p>
+            The same scanners were opening unsubscribe links within two minutes of each email arriving.
+            I traced most outreach unsubscribes to them, changed the unsubscribe page to need a real
+            button press, and set up a weekly job that returns 270 wrongly removed leads to the pipeline
+            through December.
+          </p>
+        </div>
+
+        <div class="work">
+          <span class="tag">New channel · AI voice</span>
+          <h3>An AI receptionist on the phone line</h3>
+          <p>
+            Wrote the knowledge base and operating rules for an AI voice receptionist with six call
+            flows, from pricing questions to job seekers. It is not allowed to invent a quote or make a
+            commitment; when it doesn't know, it hands the caller to a person. Live on the company's
+            toll-free line since September 2026.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="about">
+      <div class="section-head">
+        <h2>How I work</h2>
+      </div>
+
+      <p>
+        I came to growth from the marketing side. I started in social media for a family entertainment
+        venue and worked through e-commerce, web and email before I built any of this. I did the
+        repetitive work by hand for years, so I know which parts are safe to automate and which still
+        need a person.
+      </p>
+      <p>
+        I build with Claude Code, and I'd rather say plainly what that means. I have no programming
+        background. I do not write code, and I could not build any of this by hand. I learned to direct
+        an AI that does, and every decision about what a system does, what it says to a prospect and
+        whether it is ready to ship is mine. When one breaks, I'm the one who fixes it.
+      </p>
+      <p>
+        I report the number that's true, even when it's smaller. That's why the bot clicks came out of
+        the newsletter report, and why a follow-up that went wrong is written up on this page.
+      </p>
+      <p>
+        I also teach. This year I wrote and delivered a three-session training series that got my
+        colleagues using AI at work, from writing a good prompt to scheduling automations. I've been
+        fully remote since 2023, fifteen hours from the head office, so I'm used to owning work end to
+        end and reporting on it in writing.
+      </p>
+
+      <div class="quote">
+        <blockquote>
+          "Jonry actively helps and collaborates with the team, making tasks and projects more
+          successful. His self-innovation is evident in proactively solving problems and addressing
+          challenges, positively impacting task efficiency. Jonry shows initiative by seeking
+          additional details, ensuring a better understanding of requirements."
+        </blockquote>
+        <cite>Francis Talandrata · Marketing Manager, Elite Anywhere</cite>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <div class="section-head">
+        <h2>Get in touch</h2>
+        <p>Open to full-time remote roles in growth, outreach, social media and email marketing.</p>
+      </div>
+
+      <div class="contact">
+        <div>
+          <span class="k">Email</span>
+          <a href="mailto:jonryabrea@gmail.com">jonryabrea@gmail.com</a>
+        </div>
+        <div>
+          <span class="k">Based in</span>
+          <span class="v">Minglanilla, Cebu, PH</span>
+        </div>
+        <div>
+          <span class="k">Availability</span>
+          <span class="v">Full-time · remote · flexible hours</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Jonry Abrea · Growth &amp; Marketing: Outreach, Social, Content &amp; Email</span>
+      <span>Portfolio 2026</span>
+    </footer>
+
+  </main>
+</div>
