@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jonry Abrea Marketing Portfolio</title>
+<meta name="author" content="Jonry Abrea">
+<meta name="description" content="Marketing work by Jonry Abrea: cold email and lead generation, newsletters, social media, short video, copywriting, websites, AI automation and AI training. Remote from Cebu, Philippines.">
+<style>
+  @font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
+  @font-face { font-family: "Figtree"; src: url("fonts/figtree.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+  :root {
+    color-scheme: light;
+    --paper: #ffffff;
+    --wash:  #f2f5fa;
+    --ink:   #131c33;
+    --ink-2: #47526a;
+    --line:  #d5dce8;
+    --night: #151a36;
+    --night-2: #b9c1dc;
+    --mark:  #ffcb47;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+    --gutter: clamp(1.15rem, 4.5vw, 3rem);
+    --gap: clamp(1.5rem, 3vw, 2.75rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; font-variant-ligatures: none; }
+  img, video { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.1; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2.4rem, 4.7vw, 3.55rem); font-weight: 800; letter-spacing: -0.022em; line-height: 1.02; }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); font-weight: 800; letter-spacing: -0.015em; }
+  h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.25; }
+  p { margin: 0; text-wrap: pretty; }
+  a { color: inherit; text-decoration-color: var(--mark); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  a:hover { text-decoration-color: currentColor; }
+  :focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; box-shadow: 0 0 0 1.5px var(--ink); border-radius: 4px; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+
+  /* top bar */
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 3.5rem; }
+  .bar .me { font-family: var(--display); font-weight: 800; font-size: 1.1rem; text-decoration: none; white-space: nowrap; }
+  .bar nav { display: none; margin-left: auto; gap: 0.15rem; }
+  .bar nav a { font-size: 0.94rem; font-weight: 500; text-decoration: none; padding: 0.3rem 0.65rem; border-radius: 5px; color: var(--ink-2); white-space: nowrap; }
+  .bar nav a:hover { color: var(--ink); background: var(--wash); }
+  .bar nav a[aria-current] { background: var(--mark); color: var(--ink); }
+  .btn { display: inline-block; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; padding: 0.5rem 0.95rem; border-radius: 6px; white-space: nowrap; font-size: 0.98rem; }
+  .btn:hover { background: #26345a; }
+  .bar .btn { margin-left: auto; }
+  @media screen and (min-width: 1020px) { .bar nav { display: flex; } .bar .btn { margin-left: 0; } }
+
+  /* hero */
+  .hero { padding: clamp(2.25rem, 4.5vw, 3.5rem) 0 clamp(2.5rem, 5vw, 4rem); }
+  .hero .wrap { display: grid; gap: clamp(2rem, 4vw, 3.5rem); grid-template-columns: minmax(0, 1fr); }
+  .hero .say { display: grid; gap: 1.1rem; align-content: start; }
+  .hero .say > p { font-size: 1.15rem; max-width: 36em; color: var(--ink-2); }
+  .hero .say > p.contact { font-size: 1rem; }
+  .contact a { white-space: nowrap; }
+  .gets h2 { font-size: 1.2rem; letter-spacing: 0; font-weight: 700; margin: 0.4rem 0 0.7rem; }
+  .gets ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.55rem; max-width: 38em; }
+  .gets li { color: var(--ink-2); line-height: 1.5; }
+  .gets b, .head p b { color: var(--ink); font-weight: 650; }
+  .night .head p b { color: #fff; }
+  .ask { margin-top: 0.6rem; }
+  .ask h2 { font-size: 1.2rem; letter-spacing: 0; font-weight: 700; margin-bottom: 0.75rem; }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .chips a { display: block; padding: 0.55rem 0.95rem; border: 1.5px solid var(--ink); border-radius: 6px; text-decoration: none; font-weight: 600; line-height: 1.3; }
+  .chips a:hover, .chips a[aria-current] { background: var(--mark); }
+  .wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.7rem; align-content: start; }
+  .wall a { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); grid-column: span 2; background: var(--wash); }
+  .wall img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
+  .wall .wide { grid-column: span 4; } .wall .wide img { aspect-ratio: auto; height: 100%; object-position: 50% 30%; }
+  @media screen and (min-width: 960px) { .hero .wrap { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); } }
+
+  /* sections */
+  .sec { padding: clamp(3rem, 6vw, 5rem) 0; border-top: 1px solid var(--line); }
+  .head { display: grid; gap: 1rem; margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+  .head p { font-size: 1.12rem; color: var(--ink-2); max-width: 42em; }
+  .notes { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: clamp(2rem, 4vw, 3rem); }
+  .notes > div { border-top: 3px solid var(--ink); padding-top: 0.9rem; }
+  .notes h3 { margin-bottom: 0.45rem; }
+  .notes p { color: var(--ink-2); max-width: 38em; }
+  .notes p + p { margin-top: 0.7rem; }
+  .tools { margin-top: 2rem; color: var(--ink-2); font-size: 0.98rem; }
+  .tools b { color: var(--ink); font-weight: 600; }
+  figure { margin: 0; }
+  figcaption { margin-top: 0.6rem; font-size: 0.94rem; line-height: 1.45; color: var(--ink-2); }
+  .pic { border-radius: 8px; border: 1px solid var(--line); width: 100%; }
+
+  /* cold email flow */
+  .flow { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 1.6rem; }
+  .flow li { counter-increment: s; position: relative; padding-left: 3.4rem; }
+  .flow li::before { content: counter(s); position: absolute; left: 0; top: -0.15rem; width: 2.35rem; height: 2.35rem; border-radius: 50%; background: var(--mark); font: 800 1.05rem/2.35rem var(--display); text-align: center; z-index: 1; }
+  .flow li::after { content: ""; position: absolute; left: 1.1rem; top: 2.4rem; bottom: -1.5rem; border-left: 2px solid var(--line); }
+  .flow li:last-child::after { display: none; }
+  .flow h3 { margin-bottom: 0.25rem; }
+  .flow p { color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+  @media screen and (min-width: 900px) {
+    .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
+    .flow li { padding: 3.25rem 0 0; }
+    .flow li::before { top: 0; }
+    .flow li::after { left: 2.85rem; right: -1rem; top: 1.15rem; bottom: auto; border-left: 0; border-top: 2px solid var(--line); }
+  }
+  .results { margin-top: clamp(2rem, 4vw, 3rem); overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; }
+  caption { text-align: left; font: 700 1.2rem/1.25 var(--display); padding-bottom: 0.7rem; }
+  th, td { text-align: left; padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+  thead th { font-weight: 600; font-size: 0.95rem; color: var(--ink-2); border-bottom: 2px solid var(--ink); }
+  tbody th { font-weight: 500; }
+  .results td { font: 700 1.25rem/1.2 var(--display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .fine { margin-top: 0.9rem; color: var(--ink-2); max-width: 46em; }
+
+  /* galleries */
+  .mails { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); align-items: start; }
+  .mails img { aspect-ratio: 1 / 1.01; object-fit: cover; object-position: top; }
+  .posts { display: grid; gap: 0.9rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .posts img { aspect-ratio: 1; object-fit: cover; height: 100%; }
+  .posts .big { grid-column: span 2; grid-row: span 2; }
+  @media screen and (max-width: 640px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .slides { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); }
+  .cap { margin-top: 0.8rem; font-size: 0.94rem; line-height: 1.45; color: var(--ink-2); }
+
+  /* video band */
+  .night { background: var(--night); color: #fff; border-top: 0; }
+  .night + .sec { border-top: 0; }
+  .night .head p, .night .notes p, .night figcaption, .night .tools { color: var(--night-2); }
+  .night .tools b { color: #fff; }
+  .night .notes > div { border-top-color: var(--mark); }
+  .reels { display: grid; gap: var(--gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .reel { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 18 / 25; background: #0c1024; border: 1px solid #333b66; }
+  .reel img, .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .reel video { opacity: 0; } .reel.on video { opacity: 1; }
+  .reel button { position: absolute; right: 0.6rem; top: 0.6rem; border: 0; border-radius: 5px; padding: 0.35rem 0.7rem; font: 600 0.88rem/1.3 var(--body); background: #fff; color: var(--ink); cursor: pointer; display: none; }
+  .reel.ready button { display: block; }
+  .night figcaption b { display: block; color: #fff; font-weight: 600; font-size: 1.02rem; }
+  .night figcaption a { color: #fff; }
+  @media screen and (max-width: 640px) { .reels { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); } .reels figure { flex: 0 0 68%; scroll-snap-align: start; } }
+
+  /* writing */
+  .lines { display: grid; gap: clamp(2rem, 4vw, 3.25rem) var(--gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); margin: 0; }
+  .lines blockquote { margin: 0; font: 700 clamp(1.35rem, 2.4vw, 1.8rem)/1.22 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+  .lines p { margin-top: 0.7rem; color: var(--ink-2); }
+
+  /* web */
+  .split { display: grid; gap: var(--gap); align-items: start; }
+  @media screen and (min-width: 860px) { .split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+  .split .notes { margin-top: 0; grid-template-columns: minmax(0, 1fr); }
+
+  /* systems list */
+  .sys td { color: var(--ink-2); } .sys th[scope=row] { font-weight: 600; width: 34%; }
+  @media screen and (max-width: 640px) { .sys thead { display: none; } .sys tr, .sys th, .sys td { display: block; width: auto !important; } .sys tr { padding: 0.8rem 0; border-bottom: 1px solid var(--line); } .sys th, .sys td { border: 0; padding: 0; } }
+
+  /* about */
+  .about { background: var(--wash); }
+  .jobs { list-style: none; margin: 0; padding: 0; }
+  .jobs li { display: grid; gap: 0.1rem 1.5rem; padding: 1rem 0; border-top: 1px solid var(--line); }
+  .jobs li:first-child { border-top: 0; padding-top: 0; }
+  .jobs b { font-weight: 600; } .jobs span { color: var(--ink-2); }
+  .quote { border-left: 4px solid var(--mark); padding-left: 1.4rem; margin: 0; }
+  .quote p { font-size: 1.12rem; } .quote footer { margin-top: 0.9rem; color: var(--ink-2); }
+  .end { background: var(--night); color: #fff; border: 0; }
+  .end p { color: var(--night-2); font-size: 1.12rem; max-width: 38em; margin-top: 0.9rem; }
+  .end .mail { display: inline-block; margin-top: 1.5rem; font: 700 clamp(1.3rem, 4vw, 2.1rem)/1.2 var(--display); overflow-wrap: anywhere; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  @media print {
+    @page { size: A4; margin: 10mm 13mm; }
+    body { font-size: 10pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html { scroll-behavior: auto; }
+    .bar { position: static; border: 0; } .bar .wrap { min-height: 0; padding-bottom: 4mm; }
+    .wrap { padding: 0; max-width: none; }
+    h1 { font-size: 29pt; } h2 { font-size: 19pt; } h3 { font-size: 11.5pt; }
+    .hero { padding: 2mm 0 6mm; } .hero .wrap { grid-template-columns: 1.18fr 1fr; gap: 8mm; } .hero .say > p, .head p { font-size: 10.5pt; }
+    .chips a { padding: 1.2mm 2.4mm; font-size: 9pt; } .chips { gap: 1.6mm; }
+    .gets h2 { font-size: 12pt; margin: 1mm 0 1.5mm; } .gets ul { gap: 1.2mm; max-width: none; } .gets li { font-size: 9.5pt; line-height: 1.4; }
+    .sec { padding: 8mm 0; } .head { margin-bottom: 5mm; gap: 2mm; } .head, h3 { break-after: avoid; }
+    .notes { margin-top: 5mm; gap: 6mm; grid-template-columns: repeat(auto-fit, minmax(48mm, 1fr)); } .notes > div { border-top-width: 1.5pt; padding-top: 2mm; break-inside: avoid; }
+    .flow { grid-template-columns: repeat(5, 1fr); gap: 4mm; } .flow li { padding: 11mm 0 0; } .flow li::before { top: 0; width: 8mm; height: 8mm; line-height: 8mm; } .flow li::after { left: 10mm; right: -3mm; top: 4mm; bottom: auto; border-left: 0; border-top: 1.5pt solid var(--line); } .flow p { font-size: 9pt; }
+    .results { margin-top: 6mm; overflow: visible; } .results td { font-size: 12pt; } th, td { padding: 1.6mm 4mm 1.6mm 0; }
+    .mails { grid-template-columns: repeat(3, 1fr); gap: 5mm; } .slides { grid-template-columns: 1fr 1fr; gap: 4mm 6mm; } .posts { gap: 3mm; } .posts figure, .posts .big { grid-column: span 2; }
+    .reels { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 130mm; gap: 5mm; margin: 0; padding: 0; }
+    .reel video, .reel button { display: none !important; }
+    .night, .end, .about { margin: 0; padding: 6mm 7mm; border-radius: 3mm; border: 0; } .night + .sec { border-top: 0; }
+    .lines { grid-template-columns: 1fr 1fr; gap: 6mm; } .lines blockquote { font-size: 13pt; }
+    .split { grid-template-columns: 1.2fr 1fr; gap: 8mm; }
+    figure, table, .lines > div, .jobs li, .quote, .flow { break-inside: avoid; }
+    figcaption { font-size: 8.5pt; }
+    .night { break-inside: avoid; margin-bottom: 4mm; } .about { margin-top: 4mm; break-inside: avoid; } .end { margin-top: 5mm; } .end p { font-size: 10.5pt; margin-top: 2mm; }
+    .quote p { font-size: 9.5pt; line-height: 1.4; } .quote footer { font-size: 8.5pt; margin-top: 2mm; } .jobs li { padding: 1.8mm 0; } .tools { margin-top: 2.5mm; font-size: 9pt; break-before: avoid; } .cap { font-size: 8.5pt; } .night figcaption b { font-size: 9pt; }
+    .reels { max-width: none !important; grid-template-columns: repeat(3, 34mm) !important; }
+    .head { break-inside: avoid; break-after: avoid; margin-bottom: 3.5mm; } .head p, .fine { max-width: none; } .lines { gap: 4mm 8mm; } .lines p { margin-top: 1mm; font-size: 9pt; } .notes { margin-top: 4mm; } .notes p { font-size: 9pt; line-height: 1.4; } .sec { padding: 6mm 0; } .night, .end, .about { padding: 5mm 7mm; } .reels { grid-template-columns: repeat(3, 30mm) !important; } .reels + .notes { margin-top: 4mm; } th, td { font-size: 9pt; } caption { font-size: 11.5pt; padding-bottom: 1mm; } .fine { font-size: 9pt; margin-top: 2mm; break-before: avoid; } .results { margin-top: 5mm; }
+    .end { break-inside: avoid; } .end .mail { font-size: 17pt; margin-top: 4mm; }
+    /* ATS: one reading column for text; the hero image wall repeats images shown later, so it is left out of the PDF */
+    .wall, .bar .btn { display: none; } .hero .wrap { grid-template-columns: 1fr; }
+    .end { display: none; } /* the email is in the contact line on page 1 */
+    .split figure { max-width: 85mm !important; }
+    .notes, .split .notes { grid-template-columns: 1fr !important; gap: 3mm; } .notes > div { border-top: 0; padding-top: 0; }
+    .notes h3 { margin-bottom: 0.5mm; } .notes p { max-width: none; }
+    .flow { grid-template-columns: 1fr; gap: 2.5mm; } .flow li { padding: 0 0 0 9mm; } .flow li::before { top: -0.3mm; left: 0; width: 6mm; height: 6mm; line-height: 6mm; font-size: 9pt; } .flow li::after { display: none; }
+    .flow h3 { display: inline; } .flow h3::after { content: ": "; } .flow p { display: inline; font-size: 9.5pt; }
+    .lines { grid-template-columns: 1fr; gap: 3mm; } .lines blockquote { font-size: 11.5pt; }
+    .split { grid-template-columns: 1fr; gap: 5mm; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="me" href="#top">Jonry Abrea</a>
+    <nav aria-label="Work">
+      <a href="#leads" data-k="leads">Cold email</a>
+      <a href="#email" data-k="email">Newsletters</a>
+      <a href="#social" data-k="social">Social</a>
+      <a href="#video" data-k="video">Video</a>
+      <a href="#writing" data-k="writing">Copy</a>
+      <a href="#web" data-k="web">Web</a>
+      <a href="#ai" data-k="ai">AI</a>
+      <a href="#training" data-k="training">Training</a>
+    </nav>
+    <a class="btn" href="mailto:jonryabrea@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="say">
+        <h1>One marketer for your email, social, video and website.</h1>
+        <p>I'm Jonry. I've been in marketing for eight years, and since 2023 I've worked remotely for a US logistics company. Claude is my main AI tool. I use it every day, and I check everything before it goes out.</p>
+        <p>I work from Cebu, Philippines, and can cover US, UK, Australian or New Zealand hours.</p>
+        <p class="contact">Email: <a href="mailto:jonryabrea@gmail.com">jonryabrea@gmail.com</a> | Portfolio: <a href="https://jonry-cmd.github.io/portfolio/marketing.html">jonry-cmd.github.io/portfolio/marketing.html</a></p>
+        <div class="gets">
+          <h2>What you get when you hire me</h2>
+          <ul>
+            <li><b>Leads your sales team doesn't have to find.</b> I build the prospect lists and the cold email that goes out every weekday, so your team can spend its time booking and closing.</li>
+            <li><b>Emails that land, and reports you can trust.</b> I find out why emails aren't reaching the inbox and work out the fix, and my reports leave out the clicks from email security scanners.</li>
+            <li><b>Social media and short video every week.</b> I plan and write the posts, and make Reels and Shorts with a hook in the first three seconds. Everything I've done so far has been organic, with no ad budget.</li>
+            <li><b>Newsletters and promotions on time.</b> I write a version for each part of your list. A month of emails that took a week to build by hand takes me an afternoon.</li>
+            <li><b>Copy that's ready to approve.</b> I check every number and quote against the source before it reaches you.</li>
+            <li><b>AI that takes repetitive work off your team.</b> I build tools with Claude Code, test them before anyone relies on them, and fix them when they break.</li>
+            <li><b>AI training your team can follow.</b> I write the lessons around the work your people already do, and run the sessions live.</li>
+          </ul>
+        </div>
+        <div class="ask">
+          <h2>What are you hiring for?</h2>
+          <ul class="chips">
+            <li><a href="#leads" data-k="leads">Cold email and leads</a></li>
+            <li><a href="#email" data-k="email">Newsletters and email</a></li>
+            <li><a href="#social" data-k="social">Social media</a></li>
+            <li><a href="#video" data-k="video">Short video</a></li>
+            <li><a href="#writing" data-k="writing">Copywriting</a></li>
+            <li><a href="#web" data-k="web">Websites and e-commerce</a></li>
+            <li><a href="#ai" data-k="ai">AI and automation</a></li>
+            <li><a href="#training" data-k="training">AI training</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wall">
+        <a class="wide" href="#email" aria-label="See newsletters and email"><img src="img/email-labor-day.webp" width="600" height="602" alt="Labor Day promo email with a delivery truck and the headline Labor Day White Glove Savings"></a>
+        <a href="#video" aria-label="See short video"><img src="img/poster-eat.webp" width="540" height="960" style="aspect-ratio:9/16" alt="Frame from a pixel-art Reel: a wheel of food choices around a stick figure"></a>
+        <a href="#social" aria-label="See social media"><img src="img/social-tracking.webp" width="600" height="600" alt="Social graphic of a delivery van and a live tracking pin"></a>
+        <a href="#social" aria-label="See social media"><img src="img/social-moving.webp" width="720" height="720" alt="Facebook post of a couple sitting beside a moving box"></a>
+        <a href="#video" aria-label="See short video"><img src="img/poster-apple.webp" width="540" height="960" style="object-position:50% 38%" alt="Frame from a pixel-art Reel: an apple tree with a health bar"></a>
+      </div>
+    </div>
+  </section>
+
+  <div id="work">
+
+    <section class="sec" id="leads">
+      <div class="wrap">
+        <div class="head">
+          <h2>Cold email and lead generation</h2>
+          <p><b>What you get:</b> new prospects found, checked and emailed every weekday, so your sales team can spend its time booking and closing. Before this, the business development team found prospects by hand, city by city, and wrote every email themselves. I designed the system that does both. It has run every weekday since June 2026.</p>
+        </div>
+        <ol class="flow">
+          <li><h3>Find</h3><p>Searches Google Maps data across rotating US cities with 56 search terms.</p></li>
+          <li><h3>Check</h3><p>Runs five duplicate checks, so a business we emailed months ago never comes back as new.</p></li>
+          <li><h3>Write</h3><p>Opens each email with a line written for that prospect's industry.</p></li>
+          <li><h3>Send</h3><p>Goes out from the rep's own Gmail in small daily batches, with one follow-up.</p></li>
+          <li><h3>Alert</h3><p>Tells the rep in Slack when someone replies, and keeps the pipeline sheet up to date.</p></li>
+        </ol>
+        <div class="results">
+          <table>
+            <caption>How many replied</caption>
+            <thead><tr><th scope="col">Period</th><th scope="col">Prospects emailed</th><th scope="col">Reply rate</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">April to June 2026</th><td>1,053</td><td>5 to 6%</td></tr>
+              <tr><th scope="row">June 2026, the first month the system did all the sending</th><td>355</td><td>5.4%</td></tr>
+              <tr><th scope="row">August 1 to December 3, 2026, at about four times the volume</th><td>5,422</td><td>3.1%</td></tr>
+            </tbody>
+          </table>
+          <p class="fine">About half of the last group were old contacts we brought back. My part was getting the replies. Booking and closing were the business development team's job.</p>
+        </div>
+        <div class="notes">
+          <div><h3>Getting into the inbox</h3><p>I found out why our emails weren't landing and worked out the fix: a dedicated DKIM key, one clean SPF record and DMARC reporting. I also took large attachments out and added one-click unsubscribe.</p></div>
+          <div><h3>When email gets no answer</h3><p>Most leads have an Instagram handle, so I wrote the reps a 14-slide DM playbook and a 13-section SOP. They comment on a post, send one DM and one follow-up, then stop.</p></div>
+          <div><h3>Nobody gets chased after a no</h3><p>Early on, a prospect replied "no thanks" while a send was running and got a follow-up anyway. Now the system checks every lead again right before it sends.</p></div>
+        </div>
+        <p class="tools"><b>Tools:</b> Gmail, Google Sheets, Slack, Claude Code</p>
+      </div>
+    </section>
+
+    <section class="sec" id="email">
+      <div class="wrap">
+        <div class="head">
+          <h2>Newsletters and email campaigns</h2>
+          <p><b>What you get:</b> newsletters and promotions that go out on time, written for each part of your list, with reports that count real people. Every month from June to November 2026, I sent a segmented newsletter to more than 7,000 subscribers. It had 12 industry versions, each with its own angle, image and tracking links.</p>
+        </div>
+        <div class="mails">
+          <figure><img class="pic" src="img/email-designers.webp" width="720" height="684" alt="Newsletter for interior designers and architects: Your design deserves a white-glove finish, above a photo of two movers carrying a sofa"><figcaption>The version for interior designers and architects.</figcaption></figure>
+          <figure><img class="pic" src="img/email-real-estate.webp" width="720" height="1013" alt="Newsletter for real estate professionals: The keys are the beginning of a stressful week, with an industry tip"><figcaption>The version for real estate agents. It gives a useful tip before it mentions a service.</figcaption></figure>
+          <figure><img class="pic" src="img/email-labor-day.webp" width="600" height="602" alt="Labor Day teaser email: Coming soon, Labor Day White Glove Savings, up to $300 off is almost here"><figcaption>The Labor Day teaser. Its button saves the launch date to your calendar.</figcaption></figure>
+        </div>
+        <div class="notes">
+          <div><h3>A month of emails in an afternoon</h3><p>Built by hand, one month took about a week. I designed a generator that builds every version from one content spec.</p></div>
+          <div><h3>Holiday promos in three parts</h3><p>The teaser built interest. The launch sent people to the landing page. The last call gave them a deadline. Independence Day, Labor Day and Black Friday each went to about 8,000 people per email.</p></div>
+          <div><h3>Clicks from real people</h3><p>In one promo, almost every clicker had clicked every link, even the tiny one in the footer. I hid a link no person could see in the next newsletter, and most clickers hit it. They were email security scanners, so I stopped counting them.</p></div>
+        </div>
+        <p class="tools"><b>Tools:</b> Mailchimp, HTML email, UTM links, Claude Code</p>
+      </div>
+    </section>
+
+    <section class="sec" id="social">
+      <div class="wrap">
+        <div class="head">
+          <h2>Social media</h2>
+          <p><b>What you get:</b> a week of posts planned around one theme, written for the platforms your buyers use, with captions built around what local people search for. I've planned and written posts for Instagram, Facebook, LinkedIn, Pinterest and Google Business Profile. All of it was organic, with no ad budget.</p>
+        </div>
+        <div class="posts">
+          <img class="pic big" src="img/social-moving.webp" width="720" height="720" alt="Feed post for a moving company: a couple sits beside a branded moving box under the headline Moving is easier with a plan">
+          <img class="pic" src="img/social-tracking.webp" width="600" height="600" alt="Flat illustration of a delivery van beside a phone with a live tracking pin">
+          <img class="pic" src="img/card-trophy.webp" width="540" height="540" alt="Pixel-art carousel card: Think you haven't achieved anything this year? with a gold trophy">
+          <img class="pic" src="img/card-peace.webp" width="540" height="540" alt="Pixel-art carousel card: What if peace is one setting away? with a green toggle switch">
+          <img class="pic" src="img/card-pause.webp" width="540" height="540" alt="Pixel-art carousel card: When did you last hit pause? with a yellow pause icon">
+        </div>
+        <p class="cap">A post for a family moving company, a live-tracking graphic for a logistics brand, and three carousel covers for my own page. The images are made with AI from my own prompts.</p>
+        <div class="notes">
+          <div><h3>A week planned as one story</h3><p>For the moving company, each week had one theme and five posts. Monday set the theme, Tuesday gave a practical tip, and Friday was about the brand. Captions opened with what local people search for, like "Palm Desert movers".</p></div>
+          <div><h3>From being present to showing proof</h3><p>The logistics brand's posts had no campaign direction. The goal was just to have a presence. So I turned 11 published client case studies into a series written for each platform, to show proof of work.</p></div>
+          <div><h3>Where I started</h3><p>From 2018 I ran Facebook and Instagram for a family entertainment venue. From 2020 I also made daily posts for a retail IT and gaming store, written to move followers to the checkout.</p></div>
+        </div>
+        <p class="tools"><b>Tools:</b> Canva, Meta Business Suite, Google Business Profile, Claude, AI image generation</p>
+      </div>
+    </section>
+
+    <section class="sec night" id="video">
+      <div class="wrap">
+        <div class="head">
+          <h2>Short video</h2>
+          <p><b>What you get:</b> short videos with a hook in the first three seconds, made quickly with AI and checked by me before they're posted. IRL Cheat Codes is my own page on Instagram, YouTube and Facebook. It turns real-life lessons into game logic. I can't draw, so I use AI to turn my ideas into videos, and I approve every one before it's posted.</p>
+        </div>
+        <div class="reels">
+          <figure><div class="reel"><img src="img/poster-eat.webp" width="540" height="960" alt="A stick figure stands inside a wheel of food choices"><video data-src="img/clip-eat.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><button type="button">Pause</button></div><figcaption><b>Where do you want to eat?</b><a href="https://www.youtube.com/shorts/0hGRMyVOKgA">Watch with sound</a></figcaption></figure>
+          <figure><div class="reel"><img src="img/poster-boss.webp" width="540" height="960" alt="A stick figure faces an armored ogre with a health bar"><video data-src="img/clip-boss.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><button type="button">Pause</button></div><figcaption><b>The two-second gap</b><a href="https://www.youtube.com/shorts/BmSzJcyjIyw">Watch with sound</a></figcaption></figure>
+          <figure><div class="reel"><img src="img/poster-apple.webp" width="540" height="960" alt="An apple tree with a health bar above it"><video data-src="img/clip-apple.mp4" muted loop playsinline preload="none" aria-hidden="true"></video><button type="button">Pause</button></div><figcaption><b>The apple tree rule</b><a href="https://www.youtube.com/shorts/Drx81pfOKpg">Watch with sound</a></figcaption></figure>
+        </div>
+        <div class="notes">
+          <div><h3>How I make one</h3><p>I start with an idea and approve the script. Claude and a free video tool build the animation, ElevenLabs does the voice, and I check the hook, captions and loop before it goes out.</p></div>
+          <div><h3>What the first week taught me</h3><p>The first six Reels got about 11,000 views with no ad spend, but almost nobody followed. So in week two I added a headline to the first three seconds and a follow ask to every caption.</p></div>
+          <div><h3>Editing other footage</h3><p>I've also edited short videos and cutdowns in CapCut, and made the graphics to go with them in Canva.</p></div>
+        </div>
+        <p class="tools"><b>Tools:</b> CapCut, Canva, ElevenLabs, Claude Code</p>
+      </div>
+    </section>
+
+    <section class="sec" id="writing">
+      <div class="wrap">
+        <div class="head">
+          <h2>Copywriting and content</h2>
+          <p><b>What you get:</b> emails, posts and pages written for a specific reader, with every number and quote checked before you see them. I write emails, LinkedIn posts, captions, landing pages and video scripts. These lines are from work that has gone out.</p>
+        </div>
+        <div class="lines">
+          <div><blockquote>The keys are the beginning of a stressful week.</blockquote><p>Newsletter headline for real estate agents whose buyers are about to close.</p></div>
+          <div><blockquote>One scuffed console or a missed delivery window can undo months of work in front of your client.</blockquote><p>Newsletter opening for interior designers.</p></div>
+          <div><blockquote>Where do you want to eat? It's the one mini-game nobody has ever beaten.</blockquote><p>Opening of a Reel script.</p></div>
+          <div><blockquote>Moving is easier with a plan.</blockquote><p>Social post headline for a family moving company.</p></div>
+        </div>
+        <div class="notes">
+          <div><h3>LinkedIn and case studies</h3><p>I planned and wrote weekly LinkedIn posts for a logistics brand, and turned 11 case studies into posts. I checked every number and quote against the original article.</p></div>
+          <div><h3>Landing pages</h3><p>I wrote a page for each type of buyer, including hospitality, estate management and technology, and one for each holiday promo.</p></div>
+          <div><h3>Testing the copy</h3><p>I tested rewritten emails against the original. The rewrite made no difference. That was worth knowing before rewriting everything else.</p></div>
+        </div>
+        <p class="tools"><b>Tools:</b> Claude, Mailchimp, WordPress, Canva</p>
+      </div>
+    </section>
+
+    <section class="sec" id="web">
+      <div class="wrap">
+        <div class="head">
+          <h2>Websites and e-commerce</h2>
+          <p><b>What you get:</b> a website with a landing page for each type of buyer, and someone who has run an online store day to day. I've rebuilt a company website, run an online store through the lockdowns, and opened a small shop of my own.</p>
+        </div>
+        <div class="split">
+          <div class="notes">
+            <div><h3>WordPress</h3><p>When the logistics company lost its website, I rebuilt it in WordPress with new copy and a landing page for each type of buyer. I also built the site and wrote the copy for its sister moving company.</p></div>
+            <div><h3>WooCommerce, Lazada and Shopee</h3><p>In 2020 I helped take a retail IT and gaming store online. I ran its sales on all three at once: listings, promos, orders, and customer questions from first message to delivery.</p></div>
+            <div><h3>My own shop</h3><p>IRL Cheat Codes has a <a href="https://ko-fi.com/irlcheatcodes">Ko-fi shop</a>. Its first product is a pack of 10 phone wallpapers.</p></div>
+          </div>
+          <figure><img class="pic" src="img/shop-wallpapers.webp" width="1000" height="855" alt="Ten phone lock screens in five dark colours, each with a short line and a pixel icon under the clock"><figcaption>Lock Screen Cheat Codes Vol. 1, made for my own page.</figcaption></figure>
+        </div>
+        <p class="tools"><b>Tools:</b> WordPress, WooCommerce, Lazada, Shopee, Ko-fi</p>
+      </div>
+    </section>
+
+    <section class="sec" id="ai">
+      <div class="wrap">
+        <div class="head">
+          <h2>AI and automation</h2>
+          <p><b>What you get:</b> tools that take repetitive work off your team, tested before anyone relies on them, and fixed by me when they break. I'm a marketer, not a developer, and I have no coding background. Claude Code writes the code. I decide what it does, write the copy, test it and keep it running.</p>
+        </div>
+        <table class="sys">
+          <thead><tr><th scope="col">Project</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lead and cold email system</th><td>Finds prospects, emails them and alerts the rep. Runs every weekday.</td></tr>
+            <tr><th scope="row">Newsletter generator</th><td>Built two dozen emails a month from one content spec, from June to November 2026.</td></tr>
+            <tr><th scope="row">Two Instagram assistants</th><td>One drafts a comment from a screenshot of the post. The other drafts the DM, and won't start without the comment.</td></tr>
+            <tr><th scope="row">Voice receptionist</th><td>I wrote its knowledge base and prompt. It has been live on the company's phone line since September 2026.</td></tr>
+            <tr><th scope="row">Content tracker</th><td>I wrote the spec and the developers built it. The team has planned its weekly content there since October 2026.</td></tr>
+          </tbody>
+        </table>
+        <div class="notes">
+          <div><h3>Keeping AI honest</h3><p>The comment assistant has to mention something it can see in the post. If there isn't enough, it says so and stops.</p></div>
+          <div><h3>When something breaks</h3><p>Errors post to Slack, so a failed run gets noticed. When a system breaks, I'm the one who fixes it.</p></div>
+          <div><h3>Teaching the team</h3><p>I wrote and ran three Claude training sessions for my colleagues. The slides are in the <a href="#training">AI training</a> section.</p></div>
+        </div>
+        <p class="tools"><b>Tools:</b> Claude, Claude Code, ElevenLabs, Gemini, Google Sheets, Slack</p>
+      </div>
+    </section>
+
+    <section class="sec" id="training">
+      <div class="wrap">
+        <div class="head">
+          <h2>AI training for teams</h2>
+          <p><b>What you get:</b> AI training written around your team's own work, in plain language that beginners can follow. By September 2026 I had written and run a three-session Claude series for my coworkers at the logistics company, live on Google Meet. It was written for nine departments, from accounting to dispatch to sales.</p>
+        </div>
+        <div class="slides">
+          <figure><img class="pic" src="img/train-prompt.webp" width="1400" height="726" alt="Training slide, What Makes A Good Prompt: role, task, context and format"><figcaption>Session 1. The four parts of a clear prompt.</figcaption></figure>
+          <figure><img class="pic" src="img/train-trick.webp" width="1400" height="726" alt="Training slide, The Trick I Use Most: end your first prompt with Ask me questions so you can give me an accurate answer"><figcaption>Session 1. The one line I add when I start something new.</figcaption></figure>
+          <figure><img class="pic" src="img/train-skill.webp" width="1400" height="726" alt="Training slide, Building One, In Practice: turning a weekly status update into a reusable Claude Skill"><figcaption>Session 2. Turning a weekly status update into a one-click Skill.</figcaption></figure>
+          <figure><img class="pic" src="img/train-safe.webp" width="1400" height="726" alt="Training slide, What Goes In, What Doesn&#39;t: data that is safe to put into AI and data to leave out"><figcaption>Session 2. What is safe to give an AI tool, and what to leave out.</figcaption></figure>
+          <figure><img class="pic" src="img/train-automate.webp" width="1400" height="726" alt="Training slide, Automations That Run Themselves: setting up a weekday morning brief with one message"><figcaption>Session 3. Setting up a weekday morning brief with one message.</figcaption></figure>
+          <figure><img class="pic" src="img/train-takeaways.webp" width="1400" height="726" alt="Training slide, What To Take With You: six takeaways from the three sessions"><figcaption>Session 3. The six things I wanted everyone to remember.</figcaption></figure>
+        </div>
+        <div class="notes">
+          <div><h3>Session 1: Set up and start using Claude</h3><p>How to find your way around, write a clear prompt, and teach Claude your role. Each department then writes one shared set of instructions for its own work.</p></div>
+          <div><h3>Session 2: Work smarter</h3><p>How to pick the right model, turn a weekly task into a Skill, keep work in Projects, and turn numbers into a report you can present.</p></div>
+          <div><h3>Session 3: Connect and automate</h3><p>How to connect Gmail, Calendar and Slack, and schedule a task to run on its own. Claude drafts, and a person always approves and sends.</p></div>
+          <div><h3>Built from a survey</h3><p>Fifteen coworkers answered a survey before the first session. Seven had never used Claude, so I started with the basics. Thirteen wanted help with data, so I gave it its own section.</p></div>
+          <div><h3>Training for the sales team</h3><p>I also wrote the reps' Instagram outreach training: a 14-slide playbook and a 13-section SOP they can keep open while they work.</p></div>
+        </div>
+        <p class="tools"><b>Tools:</b> Claude, Claude Code, Google Meet</p>
+      </div>
+    </section>
+
+  </div>
+
+  <section class="sec about" id="about">
+    <div class="wrap">
+      <div class="head"><h2>Work experience and education</h2></div>
+      <div class="split">
+        <ul class="jobs">
+          <li><b>Marketing Specialist, Elite Anywhere Corp.</b><span>California, remote from Cebu. 2023 to present.</span></li>
+          <li><b>E-Commerce Specialist and Social Media Manager, Haiteku / i.Tech Philippines</b><span>Cebu City. 2020 to 2023.</span></li>
+          <li><b>Marketing Associate, Bibo Family Entertainment</b><span>Cebu City, same parent company as i.Tech. 2018 to 2023.</span></li>
+          <li><b>BS Entrepreneurship, University of San Jose – Recoletos</b><span>Cebu City. 2013.</span></li>
+        </ul>
+        <blockquote class="quote">
+          <p>"Jonry actively helps and collaborates with the team, making tasks and projects more successful. His self-innovation is evident in proactively solving problems and addressing challenges, positively impacting task efficiency. Jonry shows initiative by seeking additional details, ensuring a better understanding of requirements."</p>
+          <footer>Francis Talandrata, Marketing Manager, Elite Anywhere</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec end" id="contact">
+    <div class="wrap">
+      <h2>Let's talk about the role</h2>
+      <p>Tell me what you need done first, and I'll tell you how I'd start. I'm open to full-time and part-time remote work.</p>
+      <a class="mail" href="mailto:jonryabrea@gmail.com">jonryabrea@gmail.com</a>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  var work = document.getElementById('work');
+  var links = [].slice.call(document.querySelectorAll('[data-k]'));
+  function mark(k) { links.forEach(function (a) { if (a.dataset.k === k) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
+
+  /* marketing.html?for=video puts that section first, so each application can lead with the right work */
+  var want = new URLSearchParams(location.search).get('for');
+  var first = want && /^[a-z]+$/.test(want) && work.querySelector('#' + want);
+  if (first) {
+    work.insertBefore(first, work.firstElementChild);
+    document.querySelectorAll('nav [data-k="' + want + '"]').forEach(function (a) { a.parentNode.insertBefore(a, a.parentNode.firstElementChild); });
+    document.querySelectorAll('.chips [data-k="' + want + '"]').forEach(function (a) { var li = a.parentNode; li.parentNode.insertBefore(li, li.parentNode.firstElementChild); });
+    mark(want);
+  }
+
+  if ('IntersectionObserver' in window) {
+    var seen = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) mark(e.target.id); });
+    }, { rootMargin: '-30% 0px -65% 0px' });
+    work.querySelectorAll('.sec').forEach(function (s) { seen.observe(s); });
+  }
+
+  /* Reel clips: muted loops that play only while on screen */
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.reel').forEach(function (box) {
+    var v = box.querySelector('video'), b = box.querySelector('button'), stopped = calm, loaded = false;
+    v.muted = true;
+    function load() {
+      if (loaded) return Promise.resolve();
+      loaded = true;
+      var src = v.dataset.src;
+      if (src.indexOf('data:') !== 0) { v.src = src; return Promise.resolve(); }
+      return fetch(src).then(function (r) { return r.blob(); }).then(function (x) { v.src = URL.createObjectURL(x); });
+    }
+    function label() { b.textContent = v.paused ? 'Play' : 'Pause'; }
+    function play() { load().then(function () { return v.play(); }).then(function () { box.classList.add('on'); label(); }).catch(label); }
+    v.addEventListener('play', label); v.addEventListener('pause', label);
+    b.addEventListener('click', function () { if (v.paused) { stopped = false; play(); } else { stopped = true; v.pause(); } });
+    box.classList.add('ready'); label();
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { if (!stopped) play(); } else v.pause();
+    }, { threshold: 0.4 }).observe(box);
+  });
+})();
+</script>
+</body>
+</html>
